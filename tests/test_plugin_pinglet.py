@@ -211,7 +211,7 @@ def test_plugin_pinglet_payload(mock_post):
 
     aobj = apprise.Apprise()
     assert aobj.add(
-        "pinglets://mykey@app.pinglet.co.uk/acme/deploys"
+        "pinglets://mykey@pinglet.dev/acme/deploys"
         "?priority=urgent&:CPU=95%25&:Host=web-1&+region=eu-west"
     )
 
@@ -227,7 +227,7 @@ def test_plugin_pinglet_payload(mock_post):
     assert mock_post.call_count == 1
     assert (
         mock_post.call_args_list[0][0][0]
-        == "https://app.pinglet.co.uk/acme/deploys"
+        == "https://pinglet.dev/acme/deploys"
     )
 
     headers = mock_post.call_args_list[0][1]["headers"]
